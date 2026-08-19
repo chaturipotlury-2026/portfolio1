@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chaturi Potlury — B.Tech Information Technology student, aspiring Business Analyst, Data Analyst and Web Developer.">
+    <meta name="author" content="Chaturi Potlury">
+    <meta property="og:title" content="Chaturi Potlury | IT Student & Aspiring Business Analyst">
+    <meta property="og:description" content="Professional portfolio showcasing projects, skills, education, internships and achievements.">
+    <meta property="og:type" content="website">
+    <title>Chaturi Potlury | IT Student & Aspiring Business Analyst</title>
+
+    <style>
+        :root {
+            --bg: #f6f8fc;
+            --surface: #ffffff;
+            --surface-2: #eef3fb;
+            --text: #172033;
+            --muted: #64748b;
+            --primary: #3157d5;
+            --primary-dark: #2342ad;
+            --accent: #7c3aed;
+            --border: #e2e8f0;
+            --shadow: 0 18px 50px rgba(31, 41, 55, .08);
+            --radius: 20px;
+            --max: 1120px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea { font: inherit; }
+
+        .container {
+            width: min(calc(100% - 40px), var(--max));
+            margin-inline: auto;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(226,232,240,.8);
+        }
+
+        .navbar-container {
+            width: min(calc(100% - 40px), var(--max));
+            min-height: 76px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: max-content;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: 0 8px 24px rgba(49,87,213,.25);
+        }
+
+        .brand-text strong { display: block; font-size: .98rem; }
+        .brand-text span { color: var(--muted); font-size: .72rem; }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-menu a {
+            color: #475569;
+            font-size: .86rem;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+
+        .nav-menu a:hover { color: var(--primary); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-btn, .menu-btn {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .menu-btn { display: none; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            font-size: .9rem;
+            cursor: pointer;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary {
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: 0 10px 24px rgba(49,87,213,.2);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            border-color: var(--border);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            align-items: center;
+            padding: 130px 0 80px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(124,58,237,.10), transparent 28%),
+                radial-gradient(circle at 10% 30%, rgba(49,87,213,.10), transparent 25%),
+                var(--bg);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            padding: 7px 12px;
+            border: 1px solid #dbe4ff;
+            background: #eef2ff;
+            color: var(--primary);
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5.4rem);
+            line-height: 1.02;
+            letter-spacing: -.055em;
+            max-width: 760px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            margin-top: 20px;
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            font-weight: 650;
+            color: #334155;
+        }
+
+        .hero-description {
+            margin-top: 18px;
+            max-width: 700px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 18px;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: .88rem;
+            font-weight: 650;
+        }
+
+        .hero-links a:hover { color: var(--primary); }
+
+        .hero-card {
+            position: relative;
+            padding: 30px;
+            border-radius: 28px;
+            color: white;
+            background: linear-gradient(145deg, #1e2d5d, #4338a8);
+            box-shadow: 0 28px 70px rgba(30,45,93,.25);
+            overflow: hidden;
+        }
+
+        .hero-card::before,
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+        }
+
+        .hero-card::before { width: 220px; height: 220px; right: -80px; top: -80px; }
+        .hero-card::after { width: 150px; height: 150px; left: -70px; bottom: -70px; }
+
+        .profile-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: rgba(255,255,255,.13);
+            border: 1px solid rgba(255,255,255,.18);
+            margin-bottom: 28px;
+        }
+
+        .hero-card h2 { font-size: 1.55rem; position: relative; }
+        .hero-card p { margin-top: 10px; color: rgba(255,255,255,.78); position: relative; }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+            position: relative;
+        }
+
+        .hero-tags span {
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.14);
+            font-size: .74rem;
+        }
+
+        /* Sections */
+        section:not(.hero) { padding: 95px 0; }
+
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 42px;
+        }
+
+        .section-kicker {
+            color: var(--primary);
+            font-size: .78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.15;
+            letter-spacing: -.04em;
+        }
+
+        .section-description {
+            margin-top: 12px;
+            color: var(--muted);
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .about-card { padding: 32px; }
+
+        .about-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .about-card p + p { margin-top: 16px; }
+
+        .strengths {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .strengths li {
+            padding: 12px 14px;
+            background: var(--surface-2);
+            border-radius: 12px;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .profile-facts {
+            padding: 28px;
+            display: grid;
+            gap: 1px;
+            background: var(--border);
+            overflow: hidden;
+        }
+
+        .fact {
+            background: var(--surface);
+            padding: 20px;
+        }
+
+        .fact strong { display: block; font-size: 1.3rem; }
+        .fact span { color: var(--muted); font-size: .84rem; }
+
+        /* Education */
+        .timeline {
+            position: relative;
+            max-width: 850px;
+            margin: auto;
+            padding-left: 28px;
+            border-left: 2px solid #d9e1f0;
+        }
+
+        .timeline-item { position: relative; padding: 0 0 10px 28px; }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -37px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid var(--bg);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .timeline-card { padding: 28px; }
+        .timeline-card h3 { font-size: 1.25rem; }
+        .timeline-date { color: var(--primary); font-weight: 700; margin-top: 4px; }
+        .timeline-school { margin-top: 8px; font-weight: 600; color: #334155; }
+        .timeline-details { margin-top: 14px; color: var(--muted); }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .skill-card { padding: 24px; }
+        .skill-card h3 { font-size: 1rem; margin-bottom: 15px; }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            padding: 7px 10px;
+            border-radius: 9px;
+            background: var(--surface-2);
+            color: #475569;
+            font-size: .78rem;
+            font-weight: 650;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            min-height: 330px;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 55px rgba(31,41,55,.12);
+        }
+
+        .project-number {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: .8rem;
+        }
+
+        .project-card h3 { margin-top: 8px; font-size: 1.35rem; }
+        .project-type { color: var(--accent); font-size: .8rem; font-weight: 700; margin-top: 4px; }
+
+        .project-description { color: var(--muted); margin-top: 14px; }
+
+        .project-features {
+            margin-top: 16px;
+            padding-left: 18px;
+            color: #475569;
+            font-size: .88rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 20px;
+        }
+
+        .tech-tag {
+            padding: 6px 9px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #475569;
+            font-size: .74rem;
+            font-weight: 700;
+        }
+
+        .project-footer { margin-top: auto; padding-top: 22px; }
+        .project-link { color: var(--primary); font-weight: 800; font-size: .88rem; }
+
+        /* Experience */
+        .experience-list { display: grid; gap: 18px; }
+
+        .experience-card { padding: 26px; }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .experience-header h3 { font-size: 1.1rem; }
+        .experience-date { color: var(--primary); font-size: .8rem; font-weight: 800; white-space: nowrap; }
+        .experience-company { margin-top: 3px; color: var(--accent); font-weight: 700; }
+        .experience-description { margin-top: 10px; color: var(--muted); }
+
+        .subsection-title {
+            font-size: 1.15rem;
+            margin: 38px 0 16px;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .achievement {
+            padding: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .achievement h4 { font-size: .95rem; }
+        .achievement p { color: var(--muted); font-size: .84rem; margin-top: 5px; }
+
+        /* Resume */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1.4fr .6fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .resume-card { padding: 32px; }
+        .resume-block + .resume-block { margin-top: 25px; }
+        .resume-block h3 {
+            font-size: .78rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            margin-bottom: 9px;
+        }
+
+        .resume-block p { color: var(--muted); font-size: .9rem; }
+        .resume-side { padding: 28px; position: sticky; top: 100px; }
+        .resume-side h3 { font-size: 1.2rem; }
+        .resume-side p { color: var(--muted); margin-top: 8px; }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 22px;
+        }
+
+        .contact-card { padding: 30px; }
+        .contact-card > p { color: var(--muted); margin-top: 10px; }
+
+        .contact-details { display: grid; gap: 13px; margin-top: 25px; }
+        .contact-item small { display: block; color: var(--muted); }
+        .contact-item a { color: var(--primary); font-weight: 700; word-break: break-word; }
+
+        .social-links { display: flex; gap: 10px; margin-top: 24px; }
+        .social-link {
+            padding: 9px 13px;
+            border-radius: 10px;
+            background: var(--surface-2);
+            font-size: .82rem;
+            font-weight: 700;
+        }
+
+        .contact-form { display: grid; gap: 14px; }
+        .form-group { display: grid; gap: 7px; }
+        .form-group label { font-size: .82rem; font-weight: 700; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--text);
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(49,87,213,.08);
+        }
+
+        .form-status { color: var(--primary); font-size: .85rem; }
+
+        /* Footer */
+        footer {
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--muted);
+            font-size: .8rem;
+        }
+
+        /* Dark mode */
+        body.dark {
+            --bg: #0b1020;
+            --surface: #111827;
+            --surface-2: #1b2538;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --border: #263247;
+        }
+
+        body.dark .navbar { background: rgba(11,16,32,.88); }
+        body.dark .nav-menu a,
+        body.dark .hero-subtitle,
+        body.dark .timeline-school,
+        body.dark .strengths li,
+        body.dark .project-features { color: #cbd5e1; }
+        body.dark .btn-secondary { background: var(--surface); color: var(--text); }
+        body.dark .eyebrow { background: #18244d; border-color: #293a73; }
+        body.dark .tech-tag { border-color: var(--border); color: #cbd5e1; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-menu {
+                position: absolute;
+                top: 76px;
+                left: 20px;
+                right: 20px;
+                padding: 18px;
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-menu.open { display: flex; }
+            .menu-btn { display: block; }
+            .nav-actions .cta-button { display: none; }
+
+            .hero-grid, .about-grid, .resume-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+            .resume-side { position: static; }
+        }
+
+        @media (max-width: 650px) {
+            .container, .navbar-container { width: min(calc(100% - 28px), var(--max)); }
+            section:not(.hero) { padding: 70px 0; }
+            .hero { padding-top: 115px; }
+            .hero-grid { gap: 40px; }
+            .projects-grid, .achievement-grid, .skills-grid { grid-template-columns: 1fr; }
+            .experience-header { flex-direction: column; gap: 5px; }
+            .footer-inner { flex-direction: column; }
+            .brand-text span { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="navbar-container">
+            <a href="#home" class="brand" aria-label="Chaturi Potlury home">
+                <div class="brand-mark">CP</div>
+                <div class="brand-text">
+                    <strong>Chaturi Potlury</strong>
+                    <span>B.Tech Information Technology</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+                <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu">☰</button>
+                <a class="btn btn-primary cta-button" href="#contact">Let's Connect</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">B.Tech Information Technology • 2027</span>
+                    <h1>Hi, I'm <span>Chaturi.</span></h1>
+                    <p class="hero-subtitle">Aspiring Business Analyst • Data Analyst • Web Developer</p>
+                    <p class="hero-description">
+                        I enjoy turning data, business requirements and technology into practical solutions.
+                        My interests span data analytics, business analysis, web development and user-focused problem solving.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a class="btn btn-primary" href="#projects">View My Work →</a>
+                        <a class="btn btn-secondary" href="resume_da.pdf" download>Download Resume</a>
+                    </div>
+
+                    <div class="hero-links">
+                        <a href="https://www.linkedin.com/in/chaturi-potlury-91b98b2b5" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a href="https://github.com/chaturipotlury-2026" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                        <a href="mailto:chaturipotlury@gmail.com">Email ↗</a>
+                    </div>
+                </div>
+
+                <div class="hero-card">
+                    <div class="profile-icon">CP</div>
+                    <h2>Building with data, technology & purpose.</h2>
+                    <p>
+                        A curious IT student focused on learning, creating and solving real-world problems through technology.
+                    </p>
+                    <div class="hero-tags">
+                        <span>Data Analytics</span>
+                        <span>Power BI</span>
+                        <span>SQL</span>
+                        <span>Web Development</span>
+                        <span>Business Analysis</span>
+                        <span>UI/UX</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-kicker">About</div>
+                    <h2 class="section-title">A technology student who enjoys solving meaningful problems.</h2>
+                    <p class="section-description">A concise overview of my background, strengths and career direction.</p>
+                </div>
+
+                <div class="about-grid">
+                    <article class="card about-card">
+                        <h3>Career Objective</h3>
+                        <p>
+                            To build a career in Business Analysis, Data Analytics or related technology roles where I can
+                            apply analytical, technical and problem-solving skills to understand requirements, analyze data
+                            and support informed decision-making.
+                        </p>
+
+                        <h3 style="margin-top:24px;">What I Bring</h3>
+                        <p>
+                            I combine programming fundamentals with data analysis, web development and user-focused thinking.
+                            I enjoy learning new tools, communicating ideas clearly and turning concepts into practical projects.
+                        </p>
+
+                        <ul class="strengths">
+                            <li>✓ Analytical thinking & problem solving</li>
+                            <li>✓ Data-driven decision making</li>
+                            <li>✓ Requirements & process understanding</li>
+                            <li>✓ Communication & presentation</li>
+                            <li>✓ User-focused thinking</li>
+                        </ul>
+                    </article>
+
+                    <div class="card profile-facts">
+                        <div class="fact">
+                            <strong>7.3</strong>
+                            <span>Current CGPA</span>
+                        </div>
+                        <div class="fact">
+                            <strong>68+</strong>
+                            <span>Engineering students reached through career guidance</span>
+                        </div>
+                        <div class="fact">
+                            <strong>5</strong>
+                            <span>Featured projects</span>
+                        </div>
+                        <div class="fact">
+                            <strong>2027</strong>
+                            <span>Expected B.Tech graduation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-kicker">Education</div>
+                    <h2 class="section-title">Academic foundation</h2>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <article class="card timeline-card">
+                            <h3>B.Tech — Information Technology</h3>
+                            <div class="timeline-date">Expected Graduation: 2027 • Current Semester: 7</div>
+                            <div class="timeline-school">Andhra Loyola Institute of Engineering and Technology (ALIET), JNTUK</div>
+                            <div class="timeline-details">
+                                <strong>CGPA:</strong> 7.3<br>
+                                <strong>Relevant areas:</strong> Data Analytics, Database Management, Software Engineering,
+                                Business Analysis, Web Technologies and UI/UX Design.
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-kicker">Skills</div>
+                    <h2 class="section-title">Tools and capabilities</h2>
+                    <p class="section-description">A practical mix of analytics, programming, design and professional skills.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="card skill-card">
+                        <h3>Data & Analytics</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">SQL</span><span class="skill-tag">Python</span>
+                            <span class="skill-tag">Power BI</span><span class="skill-tag">Excel</span>
+                            <span class="skill-tag">Data Visualization</span><span class="skill-tag">Data Analysis</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card">
+                        <h3>Business Analysis</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Requirements Analysis</span><span class="skill-tag">Business Analysis</span>
+                            <span class="skill-tag">Problem Solving</span><span class="skill-tag">User Research</span>
+                            <span class="skill-tag">User-Centric Thinking</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card">
+                        <h3>Programming & Web</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span><span class="skill-tag">Java</span>
+                            <span class="skill-tag">JavaScript</span><span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span><span class="skill-tag">React</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card">
+                        <h3>Databases</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card">
+                        <h3>Design & Productivity</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Figma</span><span class="skill-tag">Canva</span>
+                            <span class="skill-tag">Git/GitHub</span><span class="skill-tag">Microsoft Office</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card">
+                        <h3>Professional Skills</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Communication</span><span class="skill-tag">Leadership</span>
+                            <span class="skill-tag">Presentation</span><span class="skill-tag">Teamwork</span>
+                            <span class="skill-tag">Critical Thinking</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-kicker">Projects</div>
+                    <h2 class="section-title">Selected work</h2>
+                    <p class="section-description">Projects that demonstrate AI, sustainability, web development, product thinking and data analytics.</p>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="card project-card">
+                        <div>
+                            <div class="project-number">01 / WEB APPLICATION</div>
+                            <h3>Plannify</h3>
+                            <div class="project-type">Task & Productivity Management</div>
+                            <p class="project-description">
+                                A productivity-focused task management application designed to organize tasks,
+                                deadlines and personal planning in one place.
+                            </p>
+                            <ul class="project-features">
+                                <li>Task and deadline management</li>
+                                <li>Time-blocking and productivity features</li>
+                                <li>Organized dashboard experience</li>
+                            </ul>
+                            <div class="project-tech">
+                                <span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">MongoDB</span>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <a class="project-link" href="https://plannifytheplann.netlify.app/" target="_blank" rel="noopener noreferrer">View Project →</a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card">
+                        <div>
+                            <div class="project-number">02 / DESIGN TOOL</div>
+                            <h3>ColorSpark</h3>
+                            <div class="project-type">Color Palette & Design Tool</div>
+                            <p class="project-description">
+                                A creative tool for generating, exploring and saving color palettes for designers and developers.
+                            </p>
+                            <ul class="project-features">
+                                <li>Instant palette generation</li>
+                                <li>HEX code copying and palette saving</li>
+                                <li>Contrast checking and export options</li>
+                            </ul>
+                            <div class="project-tech">
+                                <span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">MongoDB</span>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <a class="project-link" href="https://colorsparkpalette.netlify.app/" target="_blank" rel="noopener noreferrer">View Project →</a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card">
+                        <div>
+                            <div class="project-number">03 / DATA ANALYTICS</div>
+                            <h3>E-Commerce User Analytics Dashboard</h3>
+                            <div class="project-type">Power BI • Business Intelligence</div>
+                            <p class="project-description">
+                                An interactive Power BI dashboard analyzing e-commerce users, purchases, reviews,
+                                interactions and sessions to identify customer behavior and business trends.
+                            </p>
+                            <ul class="project-features">
+                                <li>Analyzed sales, revenue and order performance</li>
+                                <li>Studied customer behavior and purchasing patterns</li>
+                                <li>Built interactive visual reports for decision support</li>
+                            </ul>
+                            <div class="project-tech">
+                                <span class="tech-tag">Power BI</span><span class="tech-tag">SQL</span>
+                                <span class="tech-tag">Excel</span><span class="tech-tag">Data Analysis</span>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <span class="project-link">Dashboard available on request →</span>
+                        </div>
+                    </article>
+
+                    <article class="card project-card">
+                        <div>
+                            <div class="project-number">04 / AI APPLICATION</div>
+                            <h3>AI-Based Green Recommendation System</h3>
+                            <div class="project-type">Artificial Intelligence • Sustainability</div>
+                            <p class="project-description">
+                                An AI-based recommendation system designed to provide personalized
+                                eco-friendly recommendations and encourage sustainable choices.
+                            </p>
+                            <ul class="project-features">
+                                <li>AI-powered green recommendations</li>
+                                <li>Personalized sustainability guidance</li>
+                                <li>User-friendly web interface</li>
+                            </ul>
+                            <div class="project-tech">
+                                <span class="tech-tag">AI</span><span class="tech-tag">Web Development</span>
+                                <span class="tech-tag">Recommendation System</span><span class="tech-tag">Sustainability</span>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <a class="project-link" href="https://aibasedgreensystem.netlify.app/" target="_blank" rel="noopener noreferrer">View Project →</a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card">
+                        <div>
+                            <div class="project-number">05 / WEB APPLICATION</div>
+                            <h3>Appetite Cycle</h3>
+                            <div class="project-type">Food & Lifestyle Web Application</div>
+                            <p class="project-description">
+                                A web application focused on helping users understand and manage
+                                their appetite cycle through an interactive and user-friendly experience.
+                            </p>
+                            <ul class="project-features">
+                                <li>Interactive appetite-cycle experience</li>
+                                <li>User-focused interface and navigation</li>
+                                <li>Practical food and lifestyle guidance</li>
+                            </ul>
+                            <div class="project-tech">
+                                <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JavaScript</span><span class="tech-tag">Web Development</span>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <a class="project-link" href="https://appetitecycle.netlify.app/" target="_blank" rel="noopener noreferrer">View Project →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-kicker">Experience</div>
+                    <h2 class="section-title">Experience, leadership & achievements</h2>
+                </div>
+
+                <div class="experience-list">
+                    <article class="card experience-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3>Technical Support Intern</h3>
+                                <div class="experience-company">Blue Spire</div>
+                            </div>
+                            <span class="experience-date">May 2025 – July 2025</span>
+                        </div>
+                        <p class="experience-description">
+                            Provided technical support by troubleshooting hardware and software issues, assisting with
+                            system installation and maintenance, and resolving basic network and database problems.
+                        </p>
+                    </article>
+
+                    <article class="card experience-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3>Data Analytics Intern</h3>
+                                <div class="experience-company">Andhra Pradesh State Skill Development Corporation (APSSDC)</div>
+                            </div>
+                            <span class="experience-date">May 2026 – July 2026</span>
+                        </div>
+                        <p class="experience-description">
+                            Gained practical experience working with datasets, performing data analysis, creating visualizations
+                            and developing insights to support data-driven decision making.
+                        </p>
+                    </article>
+
+                    <article class="card experience-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3>Career Guidance Workshop Facilitator</h3>
+                                <div class="experience-company">68+ Engineering Students</div>
+                            </div>
+                            <span class="experience-date">6th Semester</span>
+                        </div>
+                        <p class="experience-description">
+                            Conducted career guidance covering AI tools, career options after B.Tech, professional email writing,
+                            resume creation, LinkedIn usage and community service projects.
+                        </p>
+                    </article>
+                </div>
+
+                <h3 class="subsection-title">Community & Leadership</h3>
+                <div class="achievement-grid">
+                    <article class="achievement">
+                        <h4>NSS Volunteer Work</h4>
+                        <p>Cybersecurity awareness, plantation campaigns and technical teaching for government school students.</p>
+                    </article>
+                    <article class="achievement">
+                        <h4>Community Service</h4>
+                        <p>Digital awareness initiative focused on herbal plants and educational outreach.</p>
+                    </article>
+                    <article class="achievement">
+                        <h4>AICUF Club</h4>
+                        <p>Active member engaged in community initiatives and club activities.</p>
+                    </article>
+                    <article class="achievement">
+                        <h4>Industrial Visit</h4>
+                        <p>Ratan Tata Innovation Hub — exposure to innovation and technology ecosystems.</p>
+                    </article>
+                </div>
+
+                <h3 class="subsection-title">Certifications & Learning</h3>
+                <div class="achievement-grid">
+                    <article class="achievement"><h4>Deloitte Data Analytics Job Simulation</h4><p>Deloitte — Forage</p></article>
+                    <article class="achievement"><h4>EY Technology Risk Virtual Job Simulation</h4><p>EY — Forage</p></article>
+                    <article class="achievement"><h4>Design Thinking & Innovation</h4><p>NPTEL</p></article>
+                    <article class="achievement"><h4>UI/UX Certificate</h4><p>APSSDC</p></article>
+                    <article class="achievement"><h4>Ignite India</h4><p>Wadhwani Foundation</p></article>
+                    <article class="achievement"><h4>Employability Skills Training</h4><p>Mahindra Pride Classroom — Naandi Foundation</p></article>
+                    <article class="achievement"><h4>Mastering Web Development with Python Django</h4><p>Department of IT, ALIET</p></article>
+                    <article class="achievement"><h4>Generative AI</h4><p>ALIET Techpreneur Club (ATC)</p></article>
+                    <article class="achievement"><h4>AI Tools & ChatGPT Workshop</h4><p>be10x</p></article>
+                    <article class="achievement"><h4>IoT and AI with ESP32</h4><p>SRC e-Solutions</p></article>
+                    <article class="achievement"><h4>ENGL210: Technical Writing</h4><p>Saylor University</p></article>
+                    <article class="achievement"><h4>Google Gemini Launchpad Hackathon</h4><p>Google</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="resume">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-kicker">Resume</div>
+                    <h2 class="section-title">A recruiter-friendly snapshot</h2>
+                </div>
+
+                <div class="resume-grid">
+                    <article class="card resume-card">
+                        <div class="resume-block">
+                            <h3>Profile</h3>
+                            <p>
+                                B.Tech Information Technology student with experience and project exposure in data analytics,
+                                web development, technical support and business-focused problem solving.
+                            </p>
+                        </div>
+
+                        <div class="resume-block">
+                            <h3>Education</h3>
+                            <p><strong>B.Tech Information Technology</strong> — ALIET, JNTUK<br>Expected 2027 • CGPA 7.3 • Semester 7</p>
+                        </div>
+
+                        <div class="resume-block">
+                            <h3>Technical Skills</h3>
+                            <p>SQL • Excel • Power BI • Python • Java • JavaScript • HTML • CSS • React • MySQL • PostgreSQL • Git/GitHub • Figma • Canva</p>
+                        </div>
+
+                        <div class="resume-block">
+                            <h3>Featured Projects</h3>
+                            <p>Plannify • ColorSpark • E-Commerce User Analytics Dashboard • AI-Based Green Recommendation System • Appetite Cycle</p>
+                        </div>
+
+                        <div class="resume-block">
+                            <h3>Languages</h3>
+                            <p>English (Read, Write, Speak) • Hindi (Speak) • Telugu (Speak) • Tamil (Speak)</p>
+                        </div>
+                    </article>
+
+                    <aside class="card resume-side">
+                        <h3>Ready to connect?</h3>
+                        <p>Download the current resume or get in touch to discuss internships, projects and entry-level opportunities.</p>
+                        <a class="btn btn-primary" style="margin-top:20px; width:100%;" href="resume_da.pdf" download>Download Resume</a>
+                        <a class="btn btn-secondary" style="margin-top:10px; width:100%;" href="#contact">Contact Me</a>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-kicker">Contact</div>
+                    <h2 class="section-title">Let's build something useful.</h2>
+                    <p class="section-description">Open to learning opportunities, internships, collaborations and entry-level roles.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <article class="card contact-card">
+                        <h3>Get in touch</h3>
+                        <p>Feel free to reach out through email or connect with me professionally.</p>
+
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <small>Email</small>
+                                <a href="mailto:chaturipotlury@gmail.com">chaturipotlury@gmail.com</a>
+                            </div>
+                            <div class="contact-item">
+                                <small>Phone</small>
+                                <a href="tel:+917780672815">+91 77806 72815</a>
+                            </div>
+                            <div class="contact-item">
+                                <small>Location</small>
+                                <span>Vijayawada, Andhra Pradesh, India</span>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a class="social-link" href="https://www.linkedin.com/in/chaturi-potlury-91b98b2b5" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                            <a class="social-link" href="https://github.com/chaturipotlury-2026" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="card contact-card">
+                        <form class="contact-form" id="contact-form" action="https://formspree.io/f/xbjvnbob" method="POST">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input id="name" name="name" type="text" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input id="email" name="email" type="email" placeholder="your@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input id="subject" name="subject" type="text" placeholder="How can I help?" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+                            </div>
+                            <button class="btn btn-primary" type="submit">Send Message →</button>
+                            <div class="form-status" id="form-status" role="status"></div>
+                        </form>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Chaturi Potlury. All rights reserved.</p>
+            <p>Designed & built with purpose.</p>
+        </div>
+    </footer>
+
+    <script>
+        const body = document.body;
+        const themeBtn = document.getElementById("theme-btn");
+        const menuBtn = document.getElementById("menu-btn");
+        const navMenu = document.getElementById("nav-menu");
+        const form = document.getElementById("contact-form");
+        const status = document.getElementById("form-status");
+
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "dark") {
+            body.classList.add("dark");
+            themeBtn.textContent = "☀️";
+        }
+
+        themeBtn.addEventListener("click", () => {
+            body.classList.toggle("dark");
+            const dark = body.classList.contains("dark");
+            localStorage.setItem("portfolio-theme", dark ? "dark" : "light");
+            themeBtn.textContent = dark ? "☀️" : "🌙";
+        });
+
+        menuBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("open");
+        });
+
+        document.querySelectorAll(".nav-menu a").forEach(link => {
+            link.addEventListener("click", () => navMenu.classList.remove("open"));
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            status.textContent = "Sending message...";
+
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: { "Accept": "application/json" }
+                });
+
+                if (response.ok) {
+                    status.textContent = "Message sent successfully. Thank you!";
+                    form.reset();
+                } else {
+                    status.textContent = "Unable to send right now. Please email me directly.";
+                }
+            } catch {
+                status.textContent = "Unable to send right now. Please email me directly.";
+            }
+        });
+    </script>
+</body>
+</html>
